@@ -2,6 +2,7 @@ name: Console
 on:
   pull_request:
   push:
+    branches: [main] # SonarCloud needs the analysis of main to judge new code
     tags: ['v*']
 
 permissions:
@@ -73,3 +74,34 @@ jobs:
             docker image rm "$IMAGE:$version" "$IMAGE:$version-$arch"
           done
           docker buildx imagetools create --tag "$IMAGE:$version" "$IMAGE:$version-amd64" "$IMAGE:$version-arm64"
+
+  sonar:
+    # Skipped on pull requests from forks (GitHub gives them no secret) and until the project exists.
+    if: ${{ vars.SONAR_PROJECT_KEY != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx vitest run --coverage.enabled --coverage.provider=v8 --coverage.reporter=lcov --coverage.include=src/**
+      - uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >-
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+            -Dsonar.qualitygate.wait=true
+            -Dsonar.sources=src
+            -Dsonar.exclusions=**/*.test.ts,**/*.test.tsx
+            -Dsonar.tests=src
+            -Dsonar.test.inclusions=**/*.test.ts,**/*.test.tsx
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
