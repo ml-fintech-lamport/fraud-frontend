@@ -77,7 +77,9 @@ export default function Customers() {
               onChange={(e) => setLookup(e.target.value)}
             />
           </label>
-          <button className="button secondary">Find customer</button>
+          <button type="submit" className="button secondary">
+            Find customer
+          </button>
         </form>
         {query.isPending ? (
           <Loading />
@@ -143,7 +145,6 @@ export default function Customers() {
           <label>
             Status
             <select
-              autoFocus
               value={status}
               onChange={(e) => setStatus(e.target.value)}
             >

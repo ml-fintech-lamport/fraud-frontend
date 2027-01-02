@@ -2,7 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { getSession, subscribe, logout, idleMinutes } from "../api/client";
+import { getSession, subscribe, logout, getIdleMinutes } from "../api/client";
 import type { Role } from "../api/types";
 export function useSession() {
   return useSyncExternalStore(subscribe, getSession);
@@ -49,7 +49,7 @@ export function SessionGuard() {
       window.addEventListener(e, active, { passive: true }),
     );
     const timer = window.setInterval(() => {
-      const left = idleMinutes * 60000 - (Date.now() - last);
+      const left = getIdleMinutes() * 60000 - (Date.now() - last);
       setWarning(left < 60000);
       if (left <= 0 && !ending) {
         ending = true;

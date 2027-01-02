@@ -184,7 +184,6 @@ export default function Reviews() {
             <label>
               Approved review comment
               <textarea
-                autoFocus
                 required
                 minLength={10}
                 maxLength={500}
@@ -204,7 +203,7 @@ export default function Reviews() {
               >
                 Cancel
               </button>
-              <button className="button primary" disabled={action.isPending}>
+              <button type="submit" className="button primary" disabled={action.isPending}>
                 Confirm outcome
               </button>
             </div>
