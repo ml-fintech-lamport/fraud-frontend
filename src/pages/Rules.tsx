@@ -112,7 +112,11 @@ export default function Rules() {
                 Use values agreed with the ML team. No calibrated defaults are
                 assumed.
               </p>
-              <button className="button primary" disabled={change.isPending}>
+              <button
+                type="submit"
+                className="button primary"
+                disabled={change.isPending}
+              >
                 Publish rules
               </button>
               {change.error && <ErrorBox error={change.error} />}

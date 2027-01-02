@@ -32,8 +32,10 @@ export const subscribe = (listener: () => void) => {
   };
 };
 export const getSession = () => session;
-export let idleMinutes = 15;
-export let simulatorCustomerCount = 1000;
+let idleMinutes = 15;
+let simulatorCustomerCount = 1000;
+export const getIdleMinutes = () => idleMinutes;
+export const getSimulatorCustomerCount = () => simulatorCustomerCount;
 function clear() {
   generation++;
   tokens = null;

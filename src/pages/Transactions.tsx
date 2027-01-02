@@ -73,7 +73,9 @@ export default function Transactions() {
               pattern="C-[0-9]{1,10}"
             />
           </label>
-          <button className="button secondary">Apply filter</button>
+          <button type="submit" className="button secondary">
+            Apply filter
+          </button>
         </form>
         {query.isPending ? (
           <Loading />

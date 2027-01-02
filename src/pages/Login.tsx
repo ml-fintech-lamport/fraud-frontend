@@ -60,7 +60,7 @@ export default function Login() {
               setError(undefined);
               try {
                 await login(values.email, values.password);
-                navigate("/");
+                await navigate("/");
               } catch (e) {
                 setError(e);
               }
@@ -90,7 +90,11 @@ export default function Login() {
               <small className="field-error">{errors.password.message}</small>
             )}
             {!!error && <ErrorBox error={error} />}
-            <button className="button primary" disabled={isSubmitting}>
+            <button
+              type="submit"
+              className="button primary"
+              disabled={isSubmitting}
+            >
               {isSubmitting ? "Signing in…" : "Open workspace"}
               <ArrowUpRight size={18} />
             </button>

@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Play, Square, Download, ArrowUpRight } from "lucide-react";
-import { api, simulatorCustomerCount } from "../api/client";
+import { api, getSimulatorCustomerCount } from "../api/client";
 import type {
   Capabilities,
   Known,
@@ -57,7 +57,7 @@ export default function Simulator() {
       fraudRatio: 0.02,
       duplicateRatio: 0.02,
       seed: 1,
-      customerCount: simulatorCustomerCount,
+      customerCount: getSimulatorCustomerCount(),
     },
   });
   const scenario = form.watch("scenario");
@@ -213,6 +213,7 @@ export default function Simulator() {
               </p>
             )}
             <button
+              type="submit"
               className="button primary"
               disabled={!available || busy || start.isPending}
             >
@@ -543,6 +544,7 @@ function Manual({ available }: { available: boolean }) {
           </p>
         )}
         <button
+          type="submit"
           className="button primary"
           disabled={!available || send.isPending}
         >
