@@ -5,6 +5,7 @@ import {
   ClipboardCheck,
   FlaskConical,
   LayoutDashboard,
+  ScatterChart,
   LogOut,
   Settings2,
   ShieldCheck,
@@ -21,6 +22,7 @@ import Customers from "./pages/Customers";
 import Rules from "./pages/Rules";
 import Simulator from "./pages/Simulator";
 import System from "./pages/System";
+import Projections from "./pages/Projections";
 function Shell() {
   const session = useSession()!,
     navigate = useNavigate();
@@ -45,6 +47,7 @@ function Shell() {
             [ArrowLeftRight, "Transactions", "/transactions"],
             [ClipboardCheck, "Review queue", "/reviews"],
             [SlidersHorizontal, "Decision rules", "/rules"],
+            [ScatterChart, "Data projections", "/projections"],
           ].map(([Icon, label, to]) => {
             const I = Icon as typeof Activity;
             return (
@@ -148,6 +151,7 @@ export default function App() {
           <Route path="transactions/:id" element={<TransactionDetail />} />
           <Route path="reviews" element={<Reviews />} />
           <Route path="rules" element={<Rules />} />
+          <Route path="projections" element={<Projections />} />
           <Route
             path="customers"
             element={
